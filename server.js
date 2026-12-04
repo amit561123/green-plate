@@ -141,21 +141,38 @@ async function liveSearch(s) {
       .map(({ f, r }) => summary(r, (f.usedIngredients || []).map((x) => x.name), (f.missedIngredients || []).map((x) => x.name)));
     return { results: list.slice(s.offset, s.offset + PAGE), total: list.length };
   }
+  if (s.ings.length) {
+    // "Use all of these": Spoonacular also returns recipes that use only some of the
+    // ingredients, so fetch one larger batch (sorted best match first, cached), keep
+    // the recipes that use every ingredient, and page through that list here.
+    const data = await spoon("/recipes/complexSearch", {
+      diet: "vegan",
+      includeIngredients: s.ings.join(","),
+      type: s.type,
+      sort: "max-used-ingredients",
+      addRecipeInformation: true,
+      fillIngredients: true,
+      instructionsRequired: true,
+      number: 100,
+    });
+    const list = (Array.isArray(data.results) ? data.results : [])
+      .filter((r) => r.vegan === true && (Number(r.usedIngredientCount) || 0) >= s.ings.length)
+      .map((r) => summary(r, (r.usedIngredients || []).map((x) => x.name), (r.missedIngredients || []).map((x) => x.name)));
+    return { results: list.slice(s.offset, s.offset + PAGE), total: list.length };
+  }
   const data = await spoon("/recipes/complexSearch", {
     diet: "vegan",
     query: s.q,
-    includeIngredients: s.ings.join(","),
     type: s.type,
-    sort: s.ings.length ? "max-used-ingredients" : s.q ? "" : "popularity",
+    sort: s.q ? "" : "popularity",
     addRecipeInformation: true,
-    fillIngredients: s.ings.length ? true : "",
     instructionsRequired: true,
     number: PAGE,
     offset: s.offset,
   });
   const results = (Array.isArray(data.results) ? data.results : [])
-    .filter((r) => r.vegan === true && (!s.ings.length || (Number(r.usedIngredientCount) || 0) >= s.ings.length))
-    .map((r) => summary(r, (r.usedIngredients || []).map((x) => x.name), (r.missedIngredients || []).map((x) => x.name)));
+    .filter((r) => r.vegan === true)
+    .map((r) => summary(r));
   const raw = Array.isArray(data.results) ? data.results.length : 0;
   const total = raw < PAGE ? s.offset + results.length : Number(data.totalResults) || results.length;
   return { results, total: Math.min(total, MAX_OFFSET + PAGE) };
