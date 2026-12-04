@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Find vegan recipes by name or by the ingredients you already have.">
+<meta name="theme-color" content="#2c6a3b">
+<meta name="referrer" content="no-referrer">
+<title>Green Plate</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Green Plate</h1>
+      <button class="install" id="install" type="button" hidden>Install app</button>
+    </div>
+    <p>Every recipe here is 100% vegan — no meat, dairy, eggs or honey. Search by dish name, or tell us what's in your kitchen.</p>
+    <div class="modes" role="group" aria-label="Search mode">
+      <button class="mode" id="mName" type="button" aria-pressed="true">By recipe name</button>
+      <button class="mode" id="mIng" type="button" aria-pressed="false">By ingredients</button>
+    </div>
+    <form class="box" id="form" autocomplete="off" role="search">
+      <span id="chips" class="chips"></span>
+      <input id="q" type="search" maxlength="60" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-label="Search" placeholder="Search recipes, e.g. curry, tacos, pancakes">
+      <button class="go" type="submit" id="goBtn">Search</button>
+    </form>
+    <div class="under" id="under"></div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Filters"><div class="wrap" id="filters"></div></nav>
+<div class="notice" id="notice" role="status" hidden></div>
+
+<main class="grid">
+  <div class="wrap" id="grid" aria-live="polite"></div>
+  <div class="wrap more"><button type="button" id="more" class="f" hidden>Show more recipes</button></div>
+</main>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="dt" hidden><div class="sheet" id="sheet"></div></div>
+
+<footer>
+  <div class="wrap">
+    <p>Recipes and photos from <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener noreferrer">spoonacular</a>, filtered to vegan only. Always check packaged items (curry paste, noodles, bread) carry a vegan label.</p>
+    <p>Privacy: no accounts and no tracking. Your saved recipes and ingredients stay on this device. <button type="button" id="wipe" class="f">Clear my saved data</button></p>
+  </div>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>

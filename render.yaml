@@ -1,0 +1,16 @@
+# One-click deploy settings for Render (render.com)
+services:
+  - type: web
+    name: green-plate
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SPOONACULAR_API_KEY
+        sync: false

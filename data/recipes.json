@@ -1,0 +1,1501 @@
+[
+ {
+  "id": "local-1",
+  "title": "Chickpea Coconut Curry",
+  "image": null,
+  "minutes": 30,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Gluten-free",
+   "One pot"
+  ],
+  "ingredients": [
+   {
+    "amount": "1 tbsp",
+    "name": "coconut oil"
+   },
+   {
+    "amount": "1",
+    "name": "onion"
+   },
+   {
+    "amount": "3 cloves",
+    "name": "garlic"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "ginger"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "curry powder"
+   },
+   {
+    "amount": "2 cans",
+    "name": "chickpeas"
+   },
+   {
+    "amount": "1 can",
+    "name": "coconut milk"
+   },
+   {
+    "amount": "1 can",
+    "name": "diced tomatoes"
+   },
+   {
+    "amount": "2 cups",
+    "name": "spinach"
+   },
+   {
+    "amount": "1",
+    "name": "lime"
+   },
+   {
+    "amount": "to taste",
+    "name": "salt"
+   }
+  ],
+  "steps": [
+   "Soften the chopped onion in coconut oil over medium heat, about 5 minutes.",
+   "Add garlic, ginger and curry powder; stir for 1 minute until fragrant.",
+   "Pour in tomatoes, coconut milk and drained chickpeas. Simmer 15 minutes.",
+   "Stir in spinach until wilted, then season with salt and lime juice.",
+   "Serve over rice or with flatbread."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-2",
+  "title": "Red Lentil Dal",
+  "image": null,
+  "minutes": 35,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Gluten-free",
+   "Budget"
+  ],
+  "ingredients": [
+   {
+    "amount": "1 cup",
+    "name": "red lentils"
+   },
+   {
+    "amount": "3 cups",
+    "name": "water"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "turmeric"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "vegetable oil"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "cumin seeds"
+   },
+   {
+    "amount": "1",
+    "name": "onion"
+   },
+   {
+    "amount": "2 cloves",
+    "name": "garlic"
+   },
+   {
+    "amount": "1",
+    "name": "tomato"
+   },
+   {
+    "amount": "1",
+    "name": "green chili"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "cilantro"
+   },
+   {
+    "amount": "to taste",
+    "name": "salt"
+   }
+  ],
+  "steps": [
+   "Rinse lentils, then simmer with water and turmeric for 20 minutes until soft.",
+   "Heat oil, add cumin seeds until they crackle, then onion until golden.",
+   "Add garlic, chili and chopped tomato; cook 5 minutes.",
+   "Stir the tempering into the lentils and season with salt.",
+   "Finish with cilantro; serve with rice or roti."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-3",
+  "title": "Black Bean Tacos with Mango Salsa",
+  "image": null,
+  "minutes": 25,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Quick"
+  ],
+  "ingredients": [
+   {
+    "amount": "2 cans",
+    "name": "black beans"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "cumin"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "smoked paprika"
+   },
+   {
+    "amount": "8",
+    "name": "corn tortillas"
+   },
+   {
+    "amount": "1",
+    "name": "mango"
+   },
+   {
+    "amount": "1/2",
+    "name": "red onion"
+   },
+   {
+    "amount": "1",
+    "name": "jalapeño"
+   },
+   {
+    "amount": "1",
+    "name": "lime"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "cilantro"
+   },
+   {
+    "amount": "1",
+    "name": "avocado"
+   }
+  ],
+  "steps": [
+   "Warm drained beans with cumin, paprika and a splash of water; mash lightly.",
+   "Dice mango, red onion and jalapeño; toss with lime juice and cilantro.",
+   "Warm tortillas in a dry pan.",
+   "Fill with beans, salsa and sliced avocado."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-4",
+  "title": "Creamy Cashew Mushroom Pasta",
+  "image": null,
+  "minutes": 30,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Comfort"
+  ],
+  "ingredients": [
+   {
+    "amount": "12 oz",
+    "name": "pasta"
+   },
+   {
+    "amount": "1 cup",
+    "name": "cashews"
+   },
+   {
+    "amount": "1 cup",
+    "name": "plant milk"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "nutritional yeast"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "olive oil"
+   },
+   {
+    "amount": "8 oz",
+    "name": "mushrooms"
+   },
+   {
+    "amount": "3 cloves",
+    "name": "garlic"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "thyme"
+   },
+   {
+    "amount": "1",
+    "name": "lemon"
+   },
+   {
+    "amount": "to taste",
+    "name": "black pepper"
+   }
+  ],
+  "steps": [
+   "Soak cashews in hot water for 15 minutes; cook the pasta.",
+   "Blend drained cashews with plant milk, nutritional yeast and lemon juice until smooth.",
+   "Sauté sliced mushrooms in olive oil until browned; add garlic and thyme.",
+   "Toss pasta, mushrooms and sauce, loosening with pasta water. Season with pepper."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-5",
+  "title": "Turmeric Tofu Scramble",
+  "image": null,
+  "minutes": 15,
+  "servings": 2,
+  "types": [
+   "breakfast"
+  ],
+  "tags": [
+   "High protein",
+   "Quick"
+  ],
+  "ingredients": [
+   {
+    "amount": "14 oz",
+    "name": "firm tofu"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "olive oil"
+   },
+   {
+    "amount": "1/2 tsp",
+    "name": "turmeric"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "nutritional yeast"
+   },
+   {
+    "amount": "1/2",
+    "name": "onion"
+   },
+   {
+    "amount": "1",
+    "name": "bell pepper"
+   },
+   {
+    "amount": "1 cup",
+    "name": "spinach"
+   },
+   {
+    "amount": "to taste",
+    "name": "salt"
+   },
+   {
+    "amount": "to taste",
+    "name": "black pepper"
+   }
+  ],
+  "steps": [
+   "Sauté diced onion and bell pepper in oil for 4 minutes.",
+   "Crumble in tofu; add turmeric, nutritional yeast, salt and pepper.",
+   "Cook 5 minutes, stirring, then fold in spinach until wilted.",
+   "Serve with toast or in a wrap."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-6",
+  "title": "Berry Overnight Oats",
+  "image": null,
+  "minutes": 5,
+  "servings": 1,
+  "types": [
+   "breakfast"
+  ],
+  "tags": [
+   "No cook",
+   "Make ahead"
+  ],
+  "ingredients": [
+   {
+    "amount": "1/2 cup",
+    "name": "rolled oats"
+   },
+   {
+    "amount": "1/2 cup",
+    "name": "plant milk"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "chia seeds"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "maple syrup"
+   },
+   {
+    "amount": "1/2 cup",
+    "name": "berries"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "almond butter"
+   }
+  ],
+  "steps": [
+   "Stir oats, plant milk, chia seeds and maple syrup in a jar.",
+   "Cover and chill overnight.",
+   "Top with berries and almond butter before eating."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-7",
+  "title": "Banana Oat Pancakes",
+  "image": null,
+  "minutes": 20,
+  "servings": 3,
+  "types": [
+   "breakfast"
+  ],
+  "tags": [
+   "Kid friendly"
+  ],
+  "ingredients": [
+   {
+    "amount": "2",
+    "name": "bananas"
+   },
+   {
+    "amount": "1 cup",
+    "name": "rolled oats"
+   },
+   {
+    "amount": "3/4 cup",
+    "name": "plant milk"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "baking powder"
+   },
+   {
+    "amount": "1/2 tsp",
+    "name": "cinnamon"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "maple syrup"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "vegetable oil"
+   }
+  ],
+  "steps": [
+   "Blend bananas, oats, plant milk, baking powder and cinnamon until smooth.",
+   "Rest the batter 5 minutes.",
+   "Cook 1/4-cup rounds in a lightly oiled pan, 2–3 minutes per side.",
+   "Serve with maple syrup and sliced banana."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-8",
+  "title": "Peanut Noodle Salad",
+  "image": null,
+  "minutes": 20,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Make ahead"
+  ],
+  "ingredients": [
+   {
+    "amount": "8 oz",
+    "name": "rice noodles"
+   },
+   {
+    "amount": "3 tbsp",
+    "name": "peanut butter"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "soy sauce"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "rice vinegar"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "maple syrup"
+   },
+   {
+    "amount": "1",
+    "name": "lime"
+   },
+   {
+    "amount": "1",
+    "name": "cucumber"
+   },
+   {
+    "amount": "1",
+    "name": "carrot"
+   },
+   {
+    "amount": "1",
+    "name": "red cabbage"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "peanuts"
+   }
+  ],
+  "steps": [
+   "Cook noodles, rinse under cold water and drain.",
+   "Whisk peanut butter, soy sauce, vinegar, maple syrup and lime juice with a little warm water.",
+   "Shred cucumber, carrot and cabbage.",
+   "Toss everything with the dressing; top with chopped peanuts."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-9",
+  "title": "Quinoa Tabbouleh",
+  "image": null,
+  "minutes": 25,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Gluten-free"
+  ],
+  "ingredients": [
+   {
+    "amount": "1 cup",
+    "name": "quinoa"
+   },
+   {
+    "amount": "2",
+    "name": "tomatoes"
+   },
+   {
+    "amount": "1",
+    "name": "cucumber"
+   },
+   {
+    "amount": "1 cup",
+    "name": "parsley"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "mint"
+   },
+   {
+    "amount": "3 tbsp",
+    "name": "olive oil"
+   },
+   {
+    "amount": "1",
+    "name": "lemon"
+   },
+   {
+    "amount": "to taste",
+    "name": "salt"
+   }
+  ],
+  "steps": [
+   "Cook quinoa in 2 cups water for 15 minutes; spread to cool.",
+   "Finely chop tomatoes, cucumber, parsley and mint.",
+   "Toss with quinoa, olive oil, lemon juice and salt."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-10",
+  "title": "Baked Falafel Wraps",
+  "image": null,
+  "minutes": 40,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "High protein"
+  ],
+  "ingredients": [
+   {
+    "amount": "2 cans",
+    "name": "chickpeas"
+   },
+   {
+    "amount": "1/2",
+    "name": "onion"
+   },
+   {
+    "amount": "3 cloves",
+    "name": "garlic"
+   },
+   {
+    "amount": "1 cup",
+    "name": "parsley"
+   },
+   {
+    "amount": "2 tsp",
+    "name": "cumin"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "flour"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "olive oil"
+   },
+   {
+    "amount": "4",
+    "name": "flatbreads"
+   },
+   {
+    "amount": "3 tbsp",
+    "name": "tahini"
+   },
+   {
+    "amount": "1",
+    "name": "lemon"
+   },
+   {
+    "amount": "1",
+    "name": "tomato"
+   },
+   {
+    "amount": "1",
+    "name": "lettuce"
+   }
+  ],
+  "steps": [
+   "Pulse chickpeas, onion, garlic, parsley, cumin and flour into a coarse mix.",
+   "Shape into small patties, brush with oil and bake at 400°F for 25 minutes, flipping once.",
+   "Whisk tahini with lemon juice and water into a pourable sauce.",
+   "Fill flatbreads with falafel, lettuce, tomato and tahini sauce."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-11",
+  "title": "Sweet Potato Black Bean Chili",
+  "image": null,
+  "minutes": 45,
+  "servings": 6,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Gluten-free",
+   "One pot",
+   "Freezer"
+  ],
+  "ingredients": [
+   {
+    "amount": "1 tbsp",
+    "name": "olive oil"
+   },
+   {
+    "amount": "1",
+    "name": "onion"
+   },
+   {
+    "amount": "2",
+    "name": "sweet potatoes"
+   },
+   {
+    "amount": "3 cloves",
+    "name": "garlic"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "chili powder"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "cumin"
+   },
+   {
+    "amount": "2 cans",
+    "name": "black beans"
+   },
+   {
+    "amount": "1 can",
+    "name": "diced tomatoes"
+   },
+   {
+    "amount": "2 cups",
+    "name": "vegetable broth"
+   },
+   {
+    "amount": "1",
+    "name": "lime"
+   }
+  ],
+  "steps": [
+   "Sauté onion in oil until soft; add garlic, chili powder and cumin.",
+   "Add diced sweet potato, beans, tomatoes and broth.",
+   "Simmer 30 minutes until the sweet potato is tender.",
+   "Finish with lime juice; top with avocado or cilantro."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-12",
+  "title": "Thai Green Vegetable Curry",
+  "image": null,
+  "minutes": 30,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Gluten-free"
+  ],
+  "ingredients": [
+   {
+    "amount": "2 tbsp",
+    "name": "vegan green curry paste"
+   },
+   {
+    "amount": "1 can",
+    "name": "coconut milk"
+   },
+   {
+    "amount": "1 cup",
+    "name": "vegetable broth"
+   },
+   {
+    "amount": "1",
+    "name": "zucchini"
+   },
+   {
+    "amount": "1",
+    "name": "bell pepper"
+   },
+   {
+    "amount": "1 cup",
+    "name": "green beans"
+   },
+   {
+    "amount": "14 oz",
+    "name": "firm tofu"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "soy sauce"
+   },
+   {
+    "amount": "1",
+    "name": "lime"
+   },
+   {
+    "amount": "handful",
+    "name": "basil"
+   }
+  ],
+  "steps": [
+   "Fry curry paste in a splash of coconut milk for 1 minute.",
+   "Add remaining coconut milk and broth; bring to a simmer.",
+   "Add cubed tofu and chopped vegetables; cook 10 minutes.",
+   "Season with soy sauce and lime; stir in basil. Serve with jasmine rice."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-13",
+  "title": "Hearty Minestrone",
+  "image": null,
+  "minutes": 45,
+  "servings": 6,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "One pot",
+   "Freezer"
+  ],
+  "ingredients": [
+   {
+    "amount": "2 tbsp",
+    "name": "olive oil"
+   },
+   {
+    "amount": "1",
+    "name": "onion"
+   },
+   {
+    "amount": "2",
+    "name": "carrots"
+   },
+   {
+    "amount": "2 stalks",
+    "name": "celery"
+   },
+   {
+    "amount": "3 cloves",
+    "name": "garlic"
+   },
+   {
+    "amount": "1 can",
+    "name": "diced tomatoes"
+   },
+   {
+    "amount": "6 cups",
+    "name": "vegetable broth"
+   },
+   {
+    "amount": "1 can",
+    "name": "cannellini beans"
+   },
+   {
+    "amount": "1 cup",
+    "name": "small pasta"
+   },
+   {
+    "amount": "2 cups",
+    "name": "kale"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "oregano"
+   }
+  ],
+  "steps": [
+   "Sauté onion, carrot and celery in oil for 8 minutes.",
+   "Add garlic and oregano, then tomatoes and broth; simmer 15 minutes.",
+   "Add beans and pasta; cook until pasta is tender.",
+   "Stir in kale for the last 3 minutes and season to taste."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-14",
+  "title": "Roasted Cauliflower Tacos",
+  "image": null,
+  "minutes": 35,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Crowd pleaser"
+  ],
+  "ingredients": [
+   {
+    "amount": "1 head",
+    "name": "cauliflower"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "olive oil"
+   },
+   {
+    "amount": "2 tsp",
+    "name": "chili powder"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "garlic powder"
+   },
+   {
+    "amount": "8",
+    "name": "corn tortillas"
+   },
+   {
+    "amount": "1/4",
+    "name": "red cabbage"
+   },
+   {
+    "amount": "1/2 cup",
+    "name": "vegan mayo"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "sriracha"
+   },
+   {
+    "amount": "1",
+    "name": "lime"
+   }
+  ],
+  "steps": [
+   "Toss cauliflower florets with oil, chili powder and garlic powder.",
+   "Roast at 425°F for 25 minutes until charred at the edges.",
+   "Stir mayo with sriracha and lime juice.",
+   "Fill warm tortillas with cauliflower, shredded cabbage and sauce."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-15",
+  "title": "Classic Hummus",
+  "image": null,
+  "minutes": 10,
+  "servings": 6,
+  "types": [
+   "snack"
+  ],
+  "tags": [
+   "No cook",
+   "Gluten-free"
+  ],
+  "ingredients": [
+   {
+    "amount": "1 can",
+    "name": "chickpeas"
+   },
+   {
+    "amount": "1/4 cup",
+    "name": "tahini"
+   },
+   {
+    "amount": "1",
+    "name": "lemon"
+   },
+   {
+    "amount": "1 clove",
+    "name": "garlic"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "olive oil"
+   },
+   {
+    "amount": "1/2 tsp",
+    "name": "cumin"
+   },
+   {
+    "amount": "3 tbsp",
+    "name": "ice water"
+   },
+   {
+    "amount": "to taste",
+    "name": "salt"
+   }
+  ],
+  "steps": [
+   "Blend tahini and lemon juice for 1 minute until whipped.",
+   "Add garlic, cumin, salt and drained chickpeas; blend.",
+   "Stream in ice water until very smooth.",
+   "Serve drizzled with olive oil."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-16",
+  "title": "Chunky Guacamole",
+  "image": null,
+  "minutes": 10,
+  "servings": 4,
+  "types": [
+   "snack"
+  ],
+  "tags": [
+   "No cook",
+   "Gluten-free"
+  ],
+  "ingredients": [
+   {
+    "amount": "3",
+    "name": "avocados"
+   },
+   {
+    "amount": "1",
+    "name": "lime"
+   },
+   {
+    "amount": "1/4",
+    "name": "red onion"
+   },
+   {
+    "amount": "1",
+    "name": "tomato"
+   },
+   {
+    "amount": "1",
+    "name": "jalapeño"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "cilantro"
+   },
+   {
+    "amount": "to taste",
+    "name": "salt"
+   }
+  ],
+  "steps": [
+   "Mash avocados with lime juice and salt, leaving it chunky.",
+   "Fold in finely diced onion, tomato, jalapeño and cilantro.",
+   "Taste, adjust salt and lime, and serve right away."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-17",
+  "title": "Chana Masala",
+  "image": null,
+  "minutes": 40,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Gluten-free",
+   "High protein"
+  ],
+  "ingredients": [
+   {
+    "amount": "2 tbsp",
+    "name": "vegetable oil"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "cumin seeds"
+   },
+   {
+    "amount": "1",
+    "name": "onion"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "ginger"
+   },
+   {
+    "amount": "3 cloves",
+    "name": "garlic"
+   },
+   {
+    "amount": "2",
+    "name": "tomatoes"
+   },
+   {
+    "amount": "2 tsp",
+    "name": "garam masala"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "coriander powder"
+   },
+   {
+    "amount": "1/2 tsp",
+    "name": "chili powder"
+   },
+   {
+    "amount": "2 cans",
+    "name": "chickpeas"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "cilantro"
+   }
+  ],
+  "steps": [
+   "Toast cumin seeds in oil, then cook onion until deep golden.",
+   "Add ginger, garlic, garam masala, coriander and chili powder; stir 1 minute.",
+   "Add chopped tomatoes and cook down into a thick masala.",
+   "Add chickpeas and a cup of water; simmer 20 minutes. Garnish with cilantro."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-18",
+  "title": "Aloo Gobi",
+  "image": null,
+  "minutes": 35,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Gluten-free",
+   "Budget"
+  ],
+  "ingredients": [
+   {
+    "amount": "2 tbsp",
+    "name": "vegetable oil"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "cumin seeds"
+   },
+   {
+    "amount": "1",
+    "name": "onion"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "ginger"
+   },
+   {
+    "amount": "2",
+    "name": "potatoes"
+   },
+   {
+    "amount": "1 head",
+    "name": "cauliflower"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "turmeric"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "garam masala"
+   },
+   {
+    "amount": "1",
+    "name": "tomato"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "cilantro"
+   },
+   {
+    "amount": "to taste",
+    "name": "salt"
+   }
+  ],
+  "steps": [
+   "Toast cumin seeds in oil; add onion and ginger and cook 5 minutes.",
+   "Add cubed potatoes, turmeric and salt; cover and cook 8 minutes.",
+   "Add cauliflower florets and chopped tomato; cover and cook 12 minutes until tender.",
+   "Sprinkle garam masala and cilantro."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-19",
+  "title": "Tofu Vegetable Fried Rice",
+  "image": null,
+  "minutes": 25,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Quick",
+   "Leftovers"
+  ],
+  "ingredients": [
+   {
+    "amount": "3 cups",
+    "name": "cooked rice"
+   },
+   {
+    "amount": "14 oz",
+    "name": "firm tofu"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "vegetable oil"
+   },
+   {
+    "amount": "1 cup",
+    "name": "peas"
+   },
+   {
+    "amount": "1",
+    "name": "carrot"
+   },
+   {
+    "amount": "3",
+    "name": "green onions"
+   },
+   {
+    "amount": "2 cloves",
+    "name": "garlic"
+   },
+   {
+    "amount": "3 tbsp",
+    "name": "soy sauce"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "sesame oil"
+   }
+  ],
+  "steps": [
+   "Crumble tofu and fry in oil until golden; set aside.",
+   "Stir-fry diced carrot, peas and garlic for 3 minutes.",
+   "Add cold rice and stir-fry until hot and slightly crisp.",
+   "Return tofu, add soy sauce, sesame oil and green onions."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-20",
+  "title": "Lentil Mushroom Shepherd's Pie",
+  "image": null,
+  "minutes": 60,
+  "servings": 6,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "Comfort",
+   "Freezer"
+  ],
+  "ingredients": [
+   {
+    "amount": "2 lb",
+    "name": "potatoes"
+   },
+   {
+    "amount": "1/2 cup",
+    "name": "plant milk"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "vegan butter"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "olive oil"
+   },
+   {
+    "amount": "1",
+    "name": "onion"
+   },
+   {
+    "amount": "2",
+    "name": "carrots"
+   },
+   {
+    "amount": "8 oz",
+    "name": "mushrooms"
+   },
+   {
+    "amount": "1 cup",
+    "name": "green lentils"
+   },
+   {
+    "amount": "2 cups",
+    "name": "vegetable broth"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "tomato paste"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "thyme"
+   },
+   {
+    "amount": "1 cup",
+    "name": "peas"
+   }
+  ],
+  "steps": [
+   "Boil potatoes and mash with plant milk and vegan butter.",
+   "Sauté onion, carrot and mushrooms in oil for 8 minutes.",
+   "Add lentils, broth, tomato paste and thyme; simmer 25 minutes, then stir in peas.",
+   "Spread filling in a dish, top with mash and bake at 400°F for 20 minutes."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-21",
+  "title": "Chocolate Avocado Mousse",
+  "image": null,
+  "minutes": 10,
+  "servings": 4,
+  "types": [
+   "dessert"
+  ],
+  "tags": [
+   "No cook",
+   "Gluten-free"
+  ],
+  "ingredients": [
+   {
+    "amount": "2",
+    "name": "avocados"
+   },
+   {
+    "amount": "1/4 cup",
+    "name": "cocoa powder"
+   },
+   {
+    "amount": "1/4 cup",
+    "name": "maple syrup"
+   },
+   {
+    "amount": "1/4 cup",
+    "name": "plant milk"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "vanilla extract"
+   },
+   {
+    "amount": "pinch",
+    "name": "salt"
+   },
+   {
+    "amount": "1/2 cup",
+    "name": "berries"
+   }
+  ],
+  "steps": [
+   "Blend avocados, cocoa, maple syrup, plant milk, vanilla and salt until silky.",
+   "Chill for 30 minutes.",
+   "Spoon into cups and top with berries."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-22",
+  "title": "Peanut Butter Energy Bites",
+  "image": null,
+  "minutes": 15,
+  "servings": 12,
+  "types": [
+   "snack"
+  ],
+  "tags": [
+   "No cook",
+   "Make ahead"
+  ],
+  "ingredients": [
+   {
+    "amount": "1 cup",
+    "name": "rolled oats"
+   },
+   {
+    "amount": "1/2 cup",
+    "name": "peanut butter"
+   },
+   {
+    "amount": "1/3 cup",
+    "name": "maple syrup"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "chia seeds"
+   },
+   {
+    "amount": "1/3 cup",
+    "name": "dairy-free chocolate chips"
+   },
+   {
+    "amount": "1 tsp",
+    "name": "vanilla extract"
+   }
+  ],
+  "steps": [
+   "Stir all ingredients together in a bowl.",
+   "Chill 15 minutes so the mix firms up.",
+   "Roll into 12 balls and keep refrigerated for up to a week."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-23",
+  "title": "Green Power Smoothie",
+  "image": null,
+  "minutes": 5,
+  "servings": 1,
+  "types": [
+   "breakfast"
+  ],
+  "tags": [
+   "No cook",
+   "Quick"
+  ],
+  "ingredients": [
+   {
+    "amount": "1",
+    "name": "banana"
+   },
+   {
+    "amount": "1 cup",
+    "name": "spinach"
+   },
+   {
+    "amount": "1/2 cup",
+    "name": "mango"
+   },
+   {
+    "amount": "1 cup",
+    "name": "plant milk"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "chia seeds"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "peanut butter"
+   }
+  ],
+  "steps": [
+   "Add everything to a blender.",
+   "Blend until smooth, adding ice or more milk to taste."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ },
+ {
+  "id": "local-24",
+  "title": "Teriyaki Tofu Bowl",
+  "image": null,
+  "minutes": 30,
+  "servings": 4,
+  "types": [
+   "main course"
+  ],
+  "tags": [
+   "High protein"
+  ],
+  "ingredients": [
+   {
+    "amount": "14 oz",
+    "name": "firm tofu"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "cornstarch"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "vegetable oil"
+   },
+   {
+    "amount": "1/4 cup",
+    "name": "soy sauce"
+   },
+   {
+    "amount": "2 tbsp",
+    "name": "maple syrup"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "rice vinegar"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "ginger"
+   },
+   {
+    "amount": "2 cloves",
+    "name": "garlic"
+   },
+   {
+    "amount": "1 head",
+    "name": "broccoli"
+   },
+   {
+    "amount": "3 cups",
+    "name": "cooked rice"
+   },
+   {
+    "amount": "1 tbsp",
+    "name": "sesame seeds"
+   }
+  ],
+  "steps": [
+   "Press and cube tofu, toss in cornstarch and pan-fry until crisp.",
+   "Simmer soy sauce, maple syrup, vinegar, ginger and garlic until glossy.",
+   "Steam broccoli for 4 minutes.",
+   "Coat tofu in sauce; serve over rice with broccoli and sesame seeds."
+  ],
+  "source": {
+   "name": "Green Plate",
+   "url": null
+  }
+ }
+]

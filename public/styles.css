@@ -1,0 +1,105 @@
+/* VOICE: warm, kitchen-practical, generous with air
+   IDEA: a grocer's shelf of real dishes you browse and pick from
+   PICTURE: the search box and the grid of food photos are the picture
+   COLOUR and TYPE: basil green field, warm white ground, saffron accent; Young Serif + Figtree
+   LAYOUT: green header band with search, filter row, photo grid, slide-up recipe sheet */
+@font-face{font-family:"Young Serif";font-weight:400;font-display:swap;src:url(/fonts/young-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(/fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(/fonts/figtree-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(/fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(/fonts/figtree-latin-700-normal.woff2) format("woff2")}
+
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#0f1712);--card:light-dark(#fff,#17221b);--ink:light-dark(#15241a,#e9f1ea);--mute:light-dark(#5b6b5f,#9fb3a4);--line:light-dark(#e3e6dc,#26352b);--green:#2c6a3b;--deep:#1d4a28;--sun:#f2b33d;--soft:light-dark(#eaf3e6,#1d2c21);--hit:light-dark(#2c6a3b,#8fd19e)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button,input{font:inherit;color:inherit}
+a{color:var(--hit)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{background:var(--green);color:#fff;padding:calc(clamp(24px,4vw,48px) + env(safe-area-inset-top)) max(5vw,16px) clamp(22px,3vw,36px)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{margin:8px 0 20px;color:#d7ead9;max-width:60ch}
+.install{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--sun);color:#2a1d00;font-weight:700;cursor:pointer}
+.modes{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.mode{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #ffffff55;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.mode[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+.box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;color:#15241a;border-radius:16px;padding:8px 8px 8px 16px;box-shadow:0 10px 30px #0003}
+.chips{display:contents}
+.box input{flex:1 1 180px;border:0;outline:0;background:transparent;font-size:17px;min-height:44px;color:#15241a}
+.go{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--sun);color:#2a1d00;font-weight:700;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#e3f0df;color:#1d4a28;border-radius:999px;padding:4px 6px 4px 12px;font-weight:600;font-size:15px}
+.chip button{border:0;background:#1d4a2822;border-radius:50%;width:28px;height:28px;cursor:pointer;color:#1d4a28;line-height:1}
+.under{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:15px;color:#d7ead9}
+.under button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #ffffff44;background:#ffffff14;color:#fff;cursor:pointer}
+.under button:hover{background:#ffffff2a}
+.match{display:inline-flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.under .match button{border:0;border-radius:0;background:transparent}
+.under .match button[aria-pressed=true]{background:#fff;color:var(--deep);font-weight:600}
+
+/* filters + notice */
+.bar{padding:18px max(5vw,16px) 4px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.f{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{margin-left:auto;color:var(--mute);font-size:15px}
+@media(max-width:600px){.count{margin-left:0;width:100%}}
+.notice{max-width:1240px;margin:10px auto 0;padding:10px 14px;border-radius:12px;background:light-dark(#fff4d9,#2c2410);color:var(--ink);font-size:15px;width:calc(100% - 2*max(5vw,16px))}
+
+/* grid */
+.grid{padding:14px max(5vw,16px) 40px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0000001a}
+.pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+.ph{display:grid;place-items:center;aspect-ratio:4/3;background:linear-gradient(135deg,#cfe6c5,#7fb56b);color:#1d4a28;font:400 44px "Young Serif",Georgia,serif}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:20px}
+.meta{color:var(--mute);font-size:14px;display:flex;gap:12px;flex-wrap:wrap}
+.meta span{white-space:nowrap}
+.have{font-size:14px;margin-top:auto;padding-top:6px}
+.have b{color:var(--hit)}
+.have span{color:var(--mute)}
+.heart{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffffe0;cursor:pointer;display:grid;place-items:center}
+.heart svg{width:22px;height:22px}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--mute)}
+.empty h2{font-size:28px;color:var(--ink);margin-bottom:8px}
+.skel{border-radius:20px;aspect-ratio:4/4.2;background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sh 1.2s infinite linear}
+@keyframes sh{to{background-position:-200% 0}}
+.more{display:flex;justify-content:center;margin-top:20px}
+.more .f{min-height:48px;padding:0 24px;font-weight:600}
+
+/* recipe sheet */
+.veil{position:fixed;inset:0;background:#0008;display:flex;z-index:9;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:min(780px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;animation:up .25s ease-out;padding-bottom:env(safe-area-inset-bottom)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:800px){.veil{align-items:center}.sheet{border-radius:24px}}
+.hero{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--soft)}
+.sheet .ph{aspect-ratio:21/8}
+.sin{padding:20px clamp(16px,4vw,32px) 32px}
+.sin h2{font-size:clamp(28px,4vw,40px);margin:6px 0 8px}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;margin-top:20px}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}}
+.sin h3{font-size:22px;margin-bottom:10px}
+.ing{list-style:none;padding:0;margin:0}
+.ing li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.ing .qty{flex:none;width:5.5em;color:var(--mute);font-size:15px}
+.ing li.hit{font-weight:600}
+.ing li.hit .qty{color:var(--hit)}
+.steps{padding-left:1.3em;margin:0}
+.steps li{margin-bottom:12px;padding-left:4px}
+.x{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:0 2px 10px #0003;cursor:pointer;font-size:22px;z-index:2}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft)}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.acts button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.credit{font-size:14px;color:var(--mute);margin-top:24px}
+.loading{padding:60px 20px;text-align:center;color:var(--mute)}
+
+footer{padding:0 max(5vw,16px) calc(40px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px}
+footer p{margin:6px 0}
