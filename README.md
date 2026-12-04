@@ -13,7 +13,7 @@ A web app that only shows vegan recipes. Search by recipe name, or by the ingred
 1. Sign up at https://spoonacular.com/food-api/console.
 2. Open **Profile & API Key** and copy your key.
 
-The free plan has a small daily quota. The server caches results for 6 hours so repeat searches are free. If you outgrow it, a paid plan raises the limit. The free plan also asks you to link back to Spoonacular; the app already does this in the footer and on every recipe.
+The free plan has a small daily quota. The server remembers results for 1 hour (the longest Spoonacular's terms allow), so repeat searches within the hour are free. If you outgrow it, a paid plan raises the limit. The free plan also asks you to link back to Spoonacular; the app already does this in the footer and on every recipe.
 
 ## 2. Run it on your computer
 

@@ -148,7 +148,8 @@ function detail(r) {
 }
 
 /* ---------- small cache to save API points ---------- */
-const CACHE_TTL = 6 * 60 * 60 * 1000;
+// Spoonacular's terms allow caching their data for at most 1 hour.
+const CACHE_TTL = 60 * 60 * 1000;
 const cache = new Map();
 const cacheGet = (k) => {
   const hit = cache.get(k);
@@ -179,7 +180,7 @@ async function spoon(pathname, params) {
 
 async function liveSearch(s) {
   if (s.ings.length && s.match === "any") {
-    const take = Math.min(s.offset + PAGE * 2, 60);
+    const take = Math.min(s.offset + PAGE * 2, 36);
     const found = await spoon("/recipes/findByIngredients", { ingredients: s.ings.join(","), number: take, ranking: 1, ignorePantry: true });
     if (!Array.isArray(found) || !found.length) return { results: [], total: 0 };
     const info = await spoon("/recipes/informationBulk", { ids: found.map((f) => f.id).join(","), includeNutrition: false });
@@ -192,7 +193,7 @@ async function liveSearch(s) {
   }
   if (s.ings.length) {
     // "Use all of these": Spoonacular also returns recipes that use only some of the
-    // ingredients, so fetch one larger batch (sorted best match first, cached), keep
+    // ingredients, so fetch one batch of 50 (sorted best match first, cached), keep
     // the recipes that use every ingredient, and page through that list here.
     const data = await spoon("/recipes/complexSearch", {
       diet: "vegan",
@@ -202,7 +203,7 @@ async function liveSearch(s) {
       addRecipeInformation: true,
       fillIngredients: true,
       instructionsRequired: true,
-      number: 100,
+      number: 50,
     });
     const list = (Array.isArray(data.results) ? data.results : [])
       .filter((r) => reallyVegan(r) && (Number(r.usedIngredientCount) || 0) >= s.ings.length)
