@@ -66,13 +66,57 @@ const fmtAmount = (a) => {
   return String(r);
 };
 
+/* ---------- second vegan check ----------
+   Spoonacular's vegan flag is sometimes wrong (e.g. a cocktail made with honey whiskey).
+   Any recipe whose title or ingredients name an animal product is hidden, unless the
+   wording shows it's a plant version (oat milk, vegan butter, cream of tartar...). */
+const ANIMAL = new RegExp(
+  "\\b(" + [
+    "honey", "beeswax", "royal jelly",
+    "butter", "buttermilk", "ghee", "milk", "cream", "creme fraiche", "cheese", "cheddar", "mozzarella", "parmesan", "parmigiano",
+    "ricotta", "feta", "brie", "mascarpone", "paneer", "yogh?urt", "kefir", "whey", "casein", "lactose", "custard",
+    "eggs?", "egg whites?", "egg yolks?", "mayo", "mayonnaise", "meringue", "aioli",
+    "gelatine?", "lard", "suet", "tallow", "bone broth", "chicken", "beef", "veal", "pork", "bacon", "ham", "prosciutto", "pancetta",
+    "sausages?", "salami", "pepperoni", "chorizo", "lamb", "mutton", "turkey breast", "ground turkey", "duck", "venison",
+    "fish", "salmon", "tuna", "cod", "anchov(y|ies)", "sardines?", "shrimp", "prawns?", "crab", "lobster", "clams?",
+    "mussels?", "oysters?", "scallops?", "squid", "calamari", "fish sauce", "oyster sauce", "worcestershire", "bonito", "dashi",
+    "isinglass", "carmine", "cochineal",
+  ].join("|") + ")\\b", "i");
+const PLANT = /\b(vegan|plant[- ]based|dairy[- ]?free|non[- ]?dairy|egg[- ]?free|eggless|egg replacer|flax egg|chia egg|almond|soy|soya|oat|coconut|cashew|rice milk|hemp|pea milk|peanut|nut butter|seed butter|sunflower|apple butter|pumpkin butter|cocoa butter|cacao butter|shea|butter beans?|butternut|butter lettuce|cream of tartar|creamed corn|cream style corn|mushroom|vegetarian worcestershire|seaweed|kombu|jackfruit)\b/i;
+const looksAnimal = (text) => {
+  if (typeof text !== "string" || !ANIMAL.test(text)) return false;
+  return !PLANT.test(text);
+};
+const ingNames = (r) => [
+  ...(Array.isArray(r.extendedIngredients) ? r.extendedIngredients : []),
+  ...(Array.isArray(r.usedIngredients) ? r.usedIngredients : []),
+  ...(Array.isArray(r.missedIngredients) ? r.missedIngredients : []),
+  ...(Array.isArray(r.unusedIngredients) ? r.unusedIngredients : []),
+].flatMap((g) => [g && g.name, g && g.original]).filter(Boolean);
+const reallyVegan = (r, extra = []) => r && r.vegan === true && !looksAnimal(r.title) && ![...ingNames(r), ...extra].some(looksAnimal);
+
+/* ---------- sharper photos: ask Spoonacular for its largest size ---------- */
+const bigImage = (u) => { const safe = safeImage(u); return safe && safe.replace(/-\d+x\d+\.(jpe?g|png)$/i, "-636x393.$1"); };
+
+/* ---------- tidy dish categories ---------- */
+const CATEGORY = {
+  breakfast: "Breakfast", brunch: "Breakfast", "morning meal": "Breakfast",
+  "main course": "Main", "main dish": "Main", dinner: "Main", lunch: "Main",
+  salad: "Salad", soup: "Soup", dessert: "Dessert",
+  snack: "Snack", appetizer: "Snack", antipasti: "Snack", antipasto: "Snack", starter: "Snack", fingerfood: "Snack", "hor d'oeuvre": "Snack",
+  "side dish": "Side", bread: "Bread", beverage: "Drink", drink: "Drink",
+  sauce: "Sauce", condiment: "Sauce", dip: "Sauce", spread: "Sauce", marinade: "Sauce",
+};
+const TYPE_CATEGORY = { breakfast: "Breakfast", "main course": "Main", salad: "Salad", soup: "Soup", snack: "Snack", dessert: "Dessert" };
+const categories = (dishTypes) => [...new Set((Array.isArray(dishTypes) ? dishTypes : []).map((t) => CATEGORY[String(t).toLowerCase()]).filter(Boolean))].slice(0, 3);
+
 const summary = (r, used = [], missed = []) => ({
   id: String(r.id),
   title: plain(r.title, 140),
-  image: safeImage(r.image),
+  image: bigImage(r.image),
   minutes: num(r.readyInMinutes),
   servings: num(r.servings),
-  types: Array.isArray(r.dishTypes) ? r.dishTypes.map((t) => plain(t, 30)).slice(0, 4) : [],
+  types: categories(r.dishTypes),
   used: used.map((x) => plain(x, 60)),
   missed: missed.map((x) => plain(x, 60)),
 });
@@ -85,11 +129,16 @@ function detail(r) {
   return {
     ...summary(r),
     vegan: true,
+    // Show each line as the recipe author wrote it ("1 can (14 oz) coconut milk");
+    // fall back to amount + name only if that's missing.
     ingredients: (Array.isArray(r.extendedIngredients) ? r.extendedIngredients : []).map((g) => {
+      const line = plain(g.original, 160);
+      if (line) return { amount: "", name: line, key: plain(g.nameClean || g.name, 60) };
       const us = g.measures && g.measures.us;
       return {
         amount: plain(us ? `${fmtAmount(us.amount)} ${us.unitShort || ""}` : fmtAmount(g.amount) + " " + (g.unit || ""), 30),
-        name: plain(g.nameClean || g.name || g.original, 80),
+        name: plain(g.nameClean || g.name, 80),
+        key: plain(g.nameClean || g.name, 60),
       };
     }),
     steps,
@@ -137,7 +186,7 @@ async function liveSearch(s) {
     const byId = new Map((Array.isArray(info) ? info : []).map((r) => [r.id, r]));
     const list = found
       .map((f) => ({ f, r: byId.get(f.id) }))
-      .filter(({ r }) => r && r.vegan === true && (!s.type || (r.dishTypes || []).includes(s.type)))
+      .filter(({ r }) => reallyVegan(r) && (!s.type || categories(r.dishTypes).includes(TYPE_CATEGORY[s.type])))
       .map(({ f, r }) => summary(r, (f.usedIngredients || []).map((x) => x.name), (f.missedIngredients || []).map((x) => x.name)));
     return { results: list.slice(s.offset, s.offset + PAGE), total: list.length };
   }
@@ -156,7 +205,7 @@ async function liveSearch(s) {
       number: 100,
     });
     const list = (Array.isArray(data.results) ? data.results : [])
-      .filter((r) => r.vegan === true && (Number(r.usedIngredientCount) || 0) >= s.ings.length)
+      .filter((r) => reallyVegan(r) && (Number(r.usedIngredientCount) || 0) >= s.ings.length)
       .map((r) => summary(r, (r.usedIngredients || []).map((x) => x.name), (r.missedIngredients || []).map((x) => x.name)));
     return { results: list.slice(s.offset, s.offset + PAGE), total: list.length };
   }
@@ -166,12 +215,13 @@ async function liveSearch(s) {
     type: s.type,
     sort: s.q ? "" : "popularity",
     addRecipeInformation: true,
+    fillIngredients: true, // lists every ingredient, so the second vegan check can read them
     instructionsRequired: true,
     number: PAGE,
     offset: s.offset,
   });
   const results = (Array.isArray(data.results) ? data.results : [])
-    .filter((r) => r.vegan === true)
+    .filter((r) => reallyVegan(r))
     .map((r) => summary(r));
   const raw = Array.isArray(data.results) ? data.results.length : 0;
   const total = raw < PAGE ? s.offset + results.length : Number(data.totalResults) || results.length;
@@ -204,13 +254,13 @@ function localSearch(s) {
       .sort((a, b) => b.hits.length - a.hits.length || a.missed.length - b.missed.length);
   }
   const results = out.map(({ r, used, missed }) => ({
-    id: r.id, title: r.title, image: null, minutes: r.minutes, servings: r.servings, types: r.types, used, missed,
+    id: r.id, title: r.title, image: null, minutes: r.minutes, servings: r.servings, types: categories(r.types), used, missed,
   }));
   return { results: results.slice(s.offset, s.offset + PAGE), total: results.length };
 }
 const localDetail = (id) => {
   const r = LOCAL.find((x) => x.id === id);
-  return r && { ...r, used: [], missed: [], vegan: true, spoonacularUrl: null };
+  return r && { ...r, types: categories(r.types), ingredients: r.ingredients.map((g) => ({ ...g, key: g.name })), used: [], missed: [], vegan: true, spoonacularUrl: null };
 };
 
 const fallbackNotice = (status) =>
@@ -281,7 +331,7 @@ api.get("/recipe/:id", async (req, res) => {
   if (!/^\d{1,9}$/.test(id) || !API_KEY) return res.status(404).json({ error: "Recipe not found" });
   try {
     const r = await spoon(`/recipes/${id}/information`, { includeNutrition: false });
-    if (r.vegan !== true) return res.status(404).json({ error: "That recipe isn't vegan, so it isn't shown here." });
+    if (!reallyVegan(r)) return res.status(404).json({ error: "That recipe isn't vegan, so it isn't shown here." });
     res.json(detail(r));
   } catch (e) {
     console.error("recipe failed:", e.status || e.name);

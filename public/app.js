@@ -145,13 +145,13 @@ async function open(id, push = true) {
     <div class="meta">${mins(r.minutes)}${serves(r.servings)}</div>
     <div class="acts"><button type="button" data-fav="${esc(id)}" data-sheetfav>${on ? "Saved ♥" : "Save recipe"}</button><button type="button" data-copy>Copy shopping list</button></div>
     <div class="cols">
-      <div><h3>Ingredients</h3><ul class="ing">${ings.map((g) => `<li class="${hit(g.name) ? "hit" : ""}"><span class="qty">${esc(g.amount)}</span><span>${esc(g.name)}</span></li>`).join("")}</ul></div>
+      <div><h3>Ingredients</h3><ul class="ing">${ings.map((g) => `<li class="${hit(g.key || g.name) ? "hit" : ""}">${g.amount ? `<span class="qty">${esc(g.amount)}</span>` : ""}<span>${esc(g.name)}</span></li>`).join("")}</ul></div>
       <div><h3>Method</h3>${steps.length ? `<ol class="steps">${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : `<p>Full method on the original recipe page${src ? " linked below" : ""}.</p>`}</div>
     </div>
     <p class="credit">Recipe by ${src ? `<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(r.source.name)}</a>` : esc(r.source && r.source.name)}${safeLink(r.spoonacularUrl) ? ` · via <a href="${esc(safeLink(r.spoonacularUrl))}" target="_blank" rel="noopener noreferrer">spoonacular</a>` : ""}</p>
   </div>`;
   sheet.querySelector("[data-copy]").onclick = async (e) => {
-    const txt = r.title + "\n" + ings.map((g) => `- ${g.amount} ${g.name}`.replace(/\s+/g, " ")).join("\n");
+    const txt = r.title + "\n" + ings.map((g) => `- ${g.amount || ""} ${g.name}`.replace(/\s+/g, " ")).join("\n");
     try { await navigator.clipboard.writeText(txt); e.target.textContent = "Copied"; } catch { e.target.textContent = "Couldn't copy"; }
   };
 }

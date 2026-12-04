@@ -2,7 +2,7 @@
 // App files: served from cache, refreshed in the background.
 // Recipe details you've opened: network first, cached copy if offline.
 // Search results are never cached here (the server caches them).
-const VERSION = "gp-v1";
+const VERSION = "gp-v2";
 const SHELL = [
   "/", "/index.html", "/styles.css", "/app.js", "/manifest.webmanifest",
   "/icons/icon-192.png", "/icons/icon-512.png",
