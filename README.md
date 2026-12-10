@@ -2,11 +2,17 @@
 
 A web app that only shows vegan recipes. Search by recipe name, or by the ingredients you already have. It works in any browser and can be installed on a phone's home screen like an app.
 
-- **Thousands of recipes with photos** from the [Spoonacular](https://spoonacular.com/food-api) recipe database, always filtered to vegan.
+- **Four recipe sources**, all filtered to vegan:
+  - the **Wikibooks Cookbook**'s vegan recipes (about 200, free, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), downloaded when the site deploys;
+  - **TheMealDB**'s vegan category (free, with photos), loaded by the server;
+  - **24 built-in recipes**;
+  - **[Spoonacular](https://spoonacular.com/food-api)** (thousands, with photos, small free daily quota).
+  Free sources are searched first, so Spoonacular is only used once they run out.
+- **Green Plate's own vegan check** on every recipe from every source: anything listing honey, dairy, eggs, meat, fish, gelatin, fish sauce and similar is hidden unless it's clearly a plant version.
 - **Two ways to search:** by name, or by ingredients ("use all of these" or "use any").
 - **Filters:** breakfast, mains, salads, soups, snacks, desserts.
 - **Saved recipes, shopping-list copy, offline support.**
-- **Works without a key:** if no API key is set, or the daily limit is used up, it shows 24 built-in recipes instead of breaking.
+- **Works without a key:** if no Spoonacular key is set, or its daily limit is used up, the free sources still work.
 
 ## 1. Get a free Spoonacular API key
 
@@ -15,12 +21,17 @@ A web app that only shows vegan recipes. Search by recipe name, or by the ingred
 
 The free plan has a small daily quota. The server remembers results for 1 hour (the longest Spoonacular's terms allow), so repeat searches within the hour are free. If you outgrow it, a paid plan raises the limit. The free plan also asks you to link back to Spoonacular; the app already does this in the footer and on every recipe.
 
+### Optional: TheMealDB supporter key
+
+TheMealDB's public test key (`1`) is meant for development. If the site gets real traffic, support TheMealDB on Patreon for a personal key and set it as `THEMEALDB_API_KEY`.
+
 ## 2. Run it on your computer
 
 You need [Node.js](https://nodejs.org) version 22.9 or newer.
 
 ```bash
 npm install
+npm run build:data          # downloads the Wikibooks vegan recipes
 cp .env.example .env        # then paste your key into .env
 npm start
 ```
@@ -63,12 +74,24 @@ SPOONACULAR_API_KEY=test SPOONACULAR_BASE=http://localhost:4010 npm start
 
 The mock includes a non-vegan recipe and booby-trapped titles and links, to check the filters and cleaning.
 
+For the free sources:
+
+```bash
+node test/mock-free-sources.js
+WIKIBOOKS_API=http://localhost:4011/w/api.php npm run build:data
+THEMEALDB_BASE=http://localhost:4011 npm start
+```
+
 ## Files
 
 | Path | What it is |
 | --- | --- |
 | `server.js` | Server: API proxy, validation, caching, security headers |
-| `data/recipes.json` | The 24 built-in fallback recipes |
+| `data/recipes.json` | The 24 built-in recipes |
+| `data/wikibooks.json` | Wikibooks vegan recipes (created by `npm run build:data`) |
+| `lib/vegan.js` | The shared vegan check |
+| `lib/wikitext.js`, `scripts/build-wikibooks.js` | Wikibooks importer |
+| `lib/mealdb.js` | TheMealDB source |
 | `public/` | The app: `index.html`, `styles.css`, `app.js`, service worker, manifest, icons, fonts |
 | `render.yaml` | Deploy settings for Render |
-| `test/mock-spoonacular.js` | Fake recipe API for testing |
+| `test/mock-spoonacular.js`, `test/mock-free-sources.js` | Fake recipe APIs for testing |

@@ -6,8 +6,10 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const MAX_ING = 12, MAX_LEN = 40;
 const clean = (v, max = MAX_LEN) => typeof v === "string" ? v.normalize("NFKC").replace(/[^\p{L}\p{N} '\-]/gu, "").replace(/\s+/g, " ").trim().slice(0, max) : "";
 const stem = (s) => s.toLowerCase().trim().replace(/(oes|es|s)$/, (m) => (m === "oes" ? "o" : ""));
-const ID_RE = /^(local-\d{1,3}|\d{1,9})$/;
-const safeImg = (u) => { try { const x = new URL(u); return x.protocol === "https:" && /(^|\.)spoonacular\.com$/.test(x.hostname) ? x.href : null; } catch { return null; } };
+const ID_RE = /^(local-\d{1,3}|wb-\d{1,10}|mdb-\d{1,9}|\d{1,9})$/;
+const IMG_HOSTS = /^((img\.)?spoonacular\.com|upload\.wikimedia\.org|thumb\.wikimedia\.org|www\.themealdb\.com)$/;
+const safeImg = (u) => { try { const x = new URL(u); return x.protocol === "https:" && IMG_HOSTS.test(x.hostname) ? x.href : null; } catch { return null; } };
+const SOURCES = new Set(["Spoonacular", "Wikibooks", "TheMealDB", "Green Plate"]);
 const safeLink = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -23,7 +25,7 @@ const loadFav = () => { const v = store.get("gp-fav", []); return new Map((Array
 /* ---------- state ---------- */
 const TYPES = [["", "All"], ["breakfast", "Breakfast"], ["main course", "Mains"], ["salad", "Salads"], ["soup", "Soups"], ["snack", "Snacks"], ["dessert", "Desserts"], ["saved", "Saved"]];
 const PANTRY = ["chickpeas", "tofu", "rice", "potatoes", "spinach", "coconut milk", "black beans", "lentils", "avocado", "mushrooms"];
-const ST = { mode: "name", q: "", ings: loadIngs(), match: "all", type: "", offset: 0, results: [], total: 0, loading: false, fav: loadFav(), notice: "" };
+const ST = { mode: "name", q: "", ings: loadIngs(), match: "all", type: "", offset: 0, results: [], total: 0, more: false, loading: false, fav: loadFav(), notice: "" };
 let ctrl = null, timer = null;
 
 /* ---------- drawing ---------- */
@@ -53,7 +55,7 @@ function renderTop() {
 
 function renderFilters() {
   $("#filters").innerHTML = TYPES.map(([v, label]) => `<button type="button" class="f" data-type="${v}" aria-pressed="${ST.type === v}">${v === "saved" ? `Saved (${ST.fav.size})` : label}</button>`).join("")
-    + `<span class="count">${ST.loading && !ST.results.length ? "Searching…" : `${ST.total.toLocaleString()} vegan recipe${ST.total === 1 ? "" : "s"}`}</span>`;
+    + `<span class="count">${ST.loading && !ST.results.length ? "Searching…" : ST.total == null ? `${ST.results.length}+ vegan recipes` : `${ST.total.toLocaleString()} vegan recipe${ST.total === 1 ? "" : "s"}`}</span>`;
 }
 
 function card(r) {
@@ -63,7 +65,7 @@ function card(r) {
     ? `<div class="have"><b>You have: ${esc(used.slice(0, 4).join(", "))}${used.length > 4 ? "…" : ""}</b>${missed.length ? ` <span>· need ${missed.length} more</span>` : ""}</div>` : "";
   return `<article class="card" tabindex="0" data-open="${esc(r.id)}" aria-label="${esc(r.title)}">${pic(r, "pic")}
     <button type="button" class="heart" data-fav="${esc(r.id)}" aria-pressed="${on}" aria-label="${on ? "Remove from" : "Add to"} saved">${heart(on)}</button>
-    <div class="body"><h3>${esc(r.title)}</h3><div class="meta">${mins(r.minutes)}${serves(r.servings)}</div>${have}</div></article>`;
+    <div class="body"><h3>${esc(r.title)}</h3><div class="meta">${mins(r.minutes)}${serves(r.servings)}${SOURCES.has(r.source) ? `<span class="src">${esc(r.source)}</span>` : ""}</div>${have}</div></article>`;
 }
 
 function renderGrid() {
@@ -79,13 +81,13 @@ function renderGrid() {
     $("#more").hidden = true; return;
   }
   $("#grid").innerHTML = ST.results.map(card).join("");
-  $("#more").hidden = ST.type === "saved" || ST.results.length >= ST.total;
+  $("#more").hidden = ST.type === "saved" || !ST.more;
   $("#more").disabled = ST.loading; $("#more").textContent = ST.loading ? "Loading…" : "Show more recipes";
 }
 
 /* ---------- data ---------- */
 async function search(reset = true) {
-  if (reset) { ST.offset = 0; ST.results = []; ST.total = 0; }
+  if (reset) { ST.offset = 0; ST.results = []; ST.total = 0; ST.more = false; }
   if (ST.type === "saved") {
     let list = [...ST.fav.values()];
     if (ST.mode === "name" && ST.q) list = list.filter((r) => r.title.toLowerCase().includes(ST.q.toLowerCase()));
@@ -106,8 +108,8 @@ async function search(reset = true) {
     const got = Array.isArray(data.results) ? data.results.filter((r) => r && ID_RE.test(String(r.id))) : [];
     const seen = new Set(ST.results.map((r) => r.id));
     ST.results = ST.results.concat(got.map((r) => ({ ...r, id: String(r.id) })).filter((r) => !seen.has(r.id)));
-    ST.total = Number.isFinite(data.total) ? Math.max(data.total, ST.results.length) : ST.results.length;
-    if (got.length === 0) ST.total = ST.results.length;
+    ST.more = data.more === true && got.length > 0;
+    ST.total = Number.isFinite(data.total) ? Math.max(data.total, ST.results.length) : ST.more ? null : ST.results.length;
     ST.offset += got.length;
     ST.notice = typeof data.notice === "string" ? data.notice : "";
   } catch (e) {
@@ -142,19 +144,40 @@ async function open(id, push = true) {
   <div class="sin">
     <div class="tags">${(Array.isArray(r.types) ? r.types : []).slice(0, 3).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}<span class="tag">Vegan</span></div>
     <h2 id="dt">${esc(r.title)}</h2>
-    <div class="meta">${mins(r.minutes)}${serves(r.servings)}</div>
+    <div class="meta">${mins(r.minutes)}${serves(r.servings)}${(Array.isArray(r.tags) ? r.tags : []).slice(0, 2).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+    ${r.intro ? `<p class="intro">${esc(r.intro)}</p>` : ""}
     <div class="acts"><button type="button" data-fav="${esc(id)}" data-sheetfav>${on ? "Saved ♥" : "Save recipe"}</button><button type="button" data-copy>Copy shopping list</button></div>
     <div class="cols">
       <div><h3>Ingredients</h3><ul class="ing">${ings.map((g) => `<li class="${hit(g.key || g.name) ? "hit" : ""}">${g.amount ? `<span class="qty">${esc(g.amount)}</span>` : ""}<span>${esc(g.name)}</span></li>`).join("")}</ul></div>
       <div><h3>Method</h3>${steps.length ? `<ol class="steps">${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : `<p>Full method on the original recipe page${src ? " linked below" : ""}.</p>`}</div>
     </div>
-    <p class="credit">Recipe by ${src ? `<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(r.source.name)}</a>` : esc(r.source && r.source.name)}${safeLink(r.spoonacularUrl) ? ` · via <a href="${esc(safeLink(r.spoonacularUrl))}" target="_blank" rel="noopener noreferrer">spoonacular</a>` : ""}</p>
+    <p class="credit">${credit(r, src)}</p>
   </div>`;
   sheet.querySelector("[data-copy]").onclick = async (e) => {
     const txt = r.title + "\n" + ings.map((g) => `- ${g.amount || ""} ${g.name}`.replace(/\s+/g, " ")).join("\n");
     try { await navigator.clipboard.writeText(txt); e.target.textContent = "Copied"; } catch { e.target.textContent = "Couldn't copy"; }
   };
 }
+// Who wrote the recipe and where it came from (required by each source's terms).
+function credit(r, src) {
+  const a = (url, text) => (safeLink(url) ? `<a href="${esc(safeLink(url))}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>` : esc(text));
+  const name = (r.source && r.source.name) || "Green Plate";
+  const parts = [];
+  if (r.sourceShort === "Wikibooks") {
+    parts.push(`Recipe from ${a(src, "Wikibooks Cookbook")}, shared under ${a("https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 4.0")}`);
+    if (r.image && r.imageCredit) parts.push(`Photo: ${a(r.imageCredit.url, "Wikimedia Commons")}`);
+  } else if (r.sourceShort === "TheMealDB") {
+    parts.push(`Recipe from ${a(src, "TheMealDB")}`);
+    if (r.source && safeLink(r.source.original)) parts.push(a(r.source.original, "Original recipe"));
+  } else if (r.sourceShort === "Spoonacular") {
+    parts.push(`Recipe by ${a(src, name)}`);
+    if (safeLink(r.spoonacularUrl)) parts.push(`via ${a(r.spoonacularUrl, "spoonacular")}`);
+  } else {
+    parts.push("A Green Plate recipe");
+  }
+  return parts.join(" · ");
+}
+
 function close(fromPop = false) {
   if ($("#veil").hidden) return;
   $("#veil").hidden = true; document.body.style.overflow = "";

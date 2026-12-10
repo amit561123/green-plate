@@ -4,7 +4,8 @@
 //   • calls the Spoonacular recipe API with a secret key the browser never sees
 //   • only ever returns recipes Spoonacular marks as vegan
 //   • validates every input, rate-limits callers, and caches answers to save API quota
-//   • falls back to 24 built-in recipes when no key is set or the daily quota is used up
+//   • also searches free sources first — 24 built-in recipes, the Wikibooks Cookbook
+//     (CC BY-SA) and TheMealDB — so fewer searches use up Spoonacular's daily quota
 
 "use strict";
 const path = require("path");
@@ -12,13 +13,14 @@ const fs = require("fs");
 const express = require("express");
 const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
+const mealdb = require("./lib/mealdb");
 
 const PORT = Number(process.env.PORT) || 3000;
 const API_KEY = (process.env.SPOONACULAR_API_KEY || "").trim();
 const API_BASE = process.env.SPOONACULAR_BASE || "https://api.spoonacular.com";
 const PAGE = 18;
 const MAX_OFFSET = 900;
-const IMAGE_HOSTS = new Set(["img.spoonacular.com", "spoonacular.com"]);
+const IMAGE_HOSTS = new Set(["img.spoonacular.com", "spoonacular.com", "upload.wikimedia.org", "thumb.wikimedia.org", "www.themealdb.com"]);
 const TYPES = new Set(["", "breakfast", "main course", "salad", "soup", "snack", "dessert"]);
 
 const LOCAL = Object.freeze(JSON.parse(fs.readFileSync(path.join(__dirname, "data", "recipes.json"), "utf8")));
@@ -70,23 +72,7 @@ const fmtAmount = (a) => {
    Spoonacular's vegan flag is sometimes wrong (e.g. a cocktail made with honey whiskey).
    Any recipe whose title or ingredients name an animal product is hidden, unless the
    wording shows it's a plant version (oat milk, vegan butter, cream of tartar...). */
-const ANIMAL = new RegExp(
-  "\\b(" + [
-    "honey", "beeswax", "royal jelly",
-    "butter", "buttermilk", "ghee", "milk", "cream", "creme fraiche", "cheese", "cheddar", "mozzarella", "parmesan", "parmigiano",
-    "ricotta", "feta", "brie", "mascarpone", "paneer", "yogh?urt", "kefir", "whey", "casein", "lactose", "custard",
-    "eggs?", "egg whites?", "egg yolks?", "mayo", "mayonnaise", "meringue", "aioli",
-    "gelatine?", "lard", "suet", "tallow", "bone broth", "chicken", "beef", "veal", "pork", "bacon", "ham", "prosciutto", "pancetta",
-    "sausages?", "salami", "pepperoni", "chorizo", "lamb", "mutton", "turkey breast", "ground turkey", "duck", "venison",
-    "fish", "salmon", "tuna", "cod", "anchov(y|ies)", "sardines?", "shrimp", "prawns?", "crab", "lobster", "clams?",
-    "mussels?", "oysters?", "scallops?", "squid", "calamari", "fish sauce", "oyster sauce", "worcestershire", "bonito", "dashi",
-    "isinglass", "carmine", "cochineal",
-  ].join("|") + ")\\b", "i");
-const PLANT = /\b(vegan|plant[- ]based|dairy[- ]?free|non[- ]?dairy|egg[- ]?free|eggless|egg replacer|flax egg|chia egg|almond|soy|soya|oat|coconut|cashew|rice milk|hemp|pea milk|peanut|nut butter|seed butter|sunflower|apple butter|pumpkin butter|cocoa butter|cacao butter|shea|butter beans?|butternut|butter lettuce|cream of tartar|creamed corn|cream style corn|mushroom|vegetarian worcestershire|seaweed|kombu|jackfruit)\b/i;
-const looksAnimal = (text) => {
-  if (typeof text !== "string" || !ANIMAL.test(text)) return false;
-  return !PLANT.test(text);
-};
+const { looksAnimal } = require("./lib/vegan");
 const ingNames = (r) => [
   ...(Array.isArray(r.extendedIngredients) ? r.extendedIngredients : []),
   ...(Array.isArray(r.usedIngredients) ? r.usedIngredients : []),
@@ -178,10 +164,10 @@ async function spoon(pathname, params) {
   return data;
 }
 
-async function liveSearch(s) {
+// Spoonacular search. liveOffset/count say which slice of Spoonacular's own results to return.
+async function liveSearch(s, liveOffset, count) {
   if (s.ings.length && s.match === "any") {
-    const take = Math.min(s.offset + PAGE * 2, 36);
-    const found = await spoon("/recipes/findByIngredients", { ingredients: s.ings.join(","), number: take, ranking: 1, ignorePantry: true });
+    const found = await spoon("/recipes/findByIngredients", { ingredients: s.ings.join(","), number: 36, ranking: 1, ignorePantry: true });
     if (!Array.isArray(found) || !found.length) return { results: [], total: 0 };
     const info = await spoon("/recipes/informationBulk", { ids: found.map((f) => f.id).join(","), includeNutrition: false });
     const byId = new Map((Array.isArray(info) ? info : []).map((r) => [r.id, r]));
@@ -189,7 +175,7 @@ async function liveSearch(s) {
       .map((f) => ({ f, r: byId.get(f.id) }))
       .filter(({ r }) => reallyVegan(r) && (!s.type || categories(r.dishTypes).includes(TYPE_CATEGORY[s.type])))
       .map(({ f, r }) => summary(r, (f.usedIngredients || []).map((x) => x.name), (f.missedIngredients || []).map((x) => x.name)));
-    return { results: list.slice(s.offset, s.offset + PAGE), total: list.length };
+    return { results: list.slice(liveOffset, liveOffset + count), total: list.length };
   }
   if (s.ings.length) {
     // "Use all of these": Spoonacular also returns recipes that use only some of the
@@ -208,7 +194,7 @@ async function liveSearch(s) {
     const list = (Array.isArray(data.results) ? data.results : [])
       .filter((r) => reallyVegan(r) && (Number(r.usedIngredientCount) || 0) >= s.ings.length)
       .map((r) => summary(r, (r.usedIngredients || []).map((x) => x.name), (r.missedIngredients || []).map((x) => x.name)));
-    return { results: list.slice(s.offset, s.offset + PAGE), total: list.length };
+    return { results: list.slice(liveOffset, liveOffset + count), total: list.length };
   }
   const data = await spoon("/recipes/complexSearch", {
     diet: "vegan",
@@ -218,58 +204,95 @@ async function liveSearch(s) {
     addRecipeInformation: true,
     fillIngredients: true, // lists every ingredient, so the second vegan check can read them
     instructionsRequired: true,
-    number: PAGE,
-    offset: s.offset,
+    number: count,
+    offset: liveOffset,
   });
   const results = (Array.isArray(data.results) ? data.results : [])
     .filter((r) => reallyVegan(r))
     .map((r) => summary(r));
   const raw = Array.isArray(data.results) ? data.results.length : 0;
-  const total = raw < PAGE ? s.offset + results.length : Number(data.totalResults) || results.length;
+  const total = raw < count ? liveOffset + results.length : Number(data.totalResults) || results.length;
   return { results, total: Math.min(total, MAX_OFFSET + PAGE) };
 }
 
-/* ---------- built-in fallback ---------- */
-const stem = (s) => s.toLowerCase().trim().replace(/(oes|es|s)$/, (m) => (m === "oes" ? "o" : ""));
-const usesIng = (r, term) => r.ingredients.some((g) => stem(g.name).includes(stem(term)));
-
-function localSearch(s) {
-  let list = LOCAL.filter((r) => !s.type || r.types.includes(s.type));
-  if (s.q) {
-    const words = s.q.toLowerCase().split(" ");
-    list = list.filter((r) => words.every((w) => (r.title + " " + r.tags.join(" ")).toLowerCase().includes(w)));
+/* ---------- free library: built-in + Wikibooks + TheMealDB ----------
+   Searched first on every request. Costs no API points, so Spoonacular is only
+   asked for more once the free matches run out. */
+const WIKIBOOKS_FILE = path.join(__dirname, "data", "wikibooks.json");
+let WIKIBOOKS = [];
+function loadWikibooks() {
+  try {
+    const d = JSON.parse(fs.readFileSync(WIKIBOOKS_FILE, "utf8"));
+    WIKIBOOKS = (Array.isArray(d.recipes) ? d.recipes : [])
+      .filter((r) => r && /^wb-\d+$/.test(r.id) && !looksAnimal(r.title) && !(r.ingredients || []).some((g) => looksAnimal(g.name)))
+      .map((r) => Object.freeze({ ...r, image: safeImage(r.image), sourceShort: "Wikibooks" }));
+    console.log(`Loaded ${WIKIBOOKS.length} Wikibooks recipes`);
+  } catch {
+    WIKIBOOKS = [];
   }
-  let out = list.map((r) => ({ r, used: [], missed: [] }));
-  if (s.ings.length) {
-    out = out
-      .map(({ r }) => {
-        const hits = s.ings.filter((x) => usesIng(r, x));
-        const have = (g) => s.ings.some((x) => stem(g.name).includes(stem(x)));
-        return {
-          r, hits,
-          used: r.ingredients.filter(have).map((g) => g.name),
-          missed: r.ingredients.filter((g) => !have(g)).map((g) => g.name),
-        };
-      })
-      .filter((o) => (s.match === "all" ? o.hits.length === s.ings.length : o.hits.length > 0))
-      .sort((a, b) => b.hits.length - a.hits.length || a.missed.length - b.missed.length);
-  }
-  const results = out.map(({ r, used, missed }) => ({
-    id: r.id, title: r.title, image: null, minutes: r.minutes, servings: r.servings, types: categories(r.types), used, missed,
-  }));
-  return { results: results.slice(s.offset, s.offset + PAGE), total: results.length };
 }
-const localDetail = (id) => {
-  const r = LOCAL.find((x) => x.id === id);
-  return r && { ...r, types: categories(r.types), ingredients: r.ingredients.map((g) => ({ ...g, key: g.name })), used: [], missed: [], vegan: true, spoonacularUrl: null };
-};
+loadWikibooks();
+if (!WIKIBOOKS.length && process.env.NODE_ENV !== "test") {
+  // No data file yet (e.g. first run): import it in the background.
+  require("./scripts/build-wikibooks").build({ quiet: true }).then(loadWikibooks).catch((e) => console.warn("Wikibooks import skipped:", e.message));
+}
 
-const fallbackNotice = (status) =>
-  !API_KEY
-    ? "Showing the 24 built-in recipes. Add a Spoonacular API key to search thousands more."
-    : status === 402
-      ? "Today's recipe search limit has been reached, so the built-in recipes are showing. It resets at midnight UTC."
-      : "Live recipe search is unavailable right now, so the built-in recipes are showing.";
+const BUILT_IN = LOCAL.map((r) => Object.freeze({
+  ...r, image: null, types: categories(r.types), sourceShort: "Green Plate",
+  ingredients: r.ingredients.map((g) => ({ ...g, key: g.name })),
+}));
+const library = () => [...mealdb.recipes().map((r) => ({ ...r, sourceShort: "TheMealDB" })), ...BUILT_IN, ...WIKIBOOKS];
+
+const stem = (s) => s.toLowerCase().trim().replace(/(oes|es|s)$/, (m) => (m === "oes" ? "o" : ""));
+const lineHas = (line, term) => stem(line).includes(stem(term)) || line.toLowerCase().includes(term);
+
+function librarySearch(s) {
+  const want = TYPE_CATEGORY[s.type];
+  let list = library().filter((r) => !want || r.types.includes(want));
+  let scored;
+  if (s.ings.length) {
+    scored = list
+      .map((r) => {
+        const names = r.ingredients.map((g) => g.key || g.name);
+        const hits = s.ings.filter((x) => names.some((n) => lineHas(n, x)));
+        const have = (n) => s.ings.some((x) => lineHas(n, x));
+        return { r, score: hits.length * 10 - names.filter((n) => !have(n)).length * 0.1, hits, used: r.ingredients.filter((g) => have(g.key || g.name)).map((g) => g.name), missed: r.ingredients.filter((g) => !have(g.key || g.name)).map((g) => g.name) };
+      })
+      .filter((o) => (s.match === "all" ? o.hits.length === s.ings.length : o.hits.length > 0));
+  } else if (s.q) {
+    const q = s.q.toLowerCase(), words = q.split(" ");
+    scored = list
+      .map((r) => {
+        const title = r.title.toLowerCase(), extra = (r.tags || []).join(" ").toLowerCase() + " " + r.types.join(" ").toLowerCase();
+        if (!words.every((w) => title.includes(w) || extra.includes(w) || stem(title).includes(stem(w)))) return null;
+        return { r, score: (title.includes(q) ? 10 : 0) + (title.startsWith(q) ? 5 : 0), used: [], missed: [] };
+      })
+      .filter(Boolean);
+  } else {
+    scored = list.map((r) => ({ r, score: 0, used: [], missed: [] }));
+  }
+  // Recipes with photos first, then best match, then A–Z.
+  scored.sort((a, b) => b.score - a.score || Number(Boolean(b.r.image)) - Number(Boolean(a.r.image)) || a.r.title.localeCompare(b.r.title));
+  if (!s.q && !s.ings.length) scored.sort((a, b) => Number(Boolean(b.r.image)) - Number(Boolean(a.r.image)));
+  return scored.map(({ r, used, missed }) => ({
+    id: r.id, title: r.title, image: r.image || null, minutes: r.minutes ?? null, servings: r.servings ?? null,
+    types: r.types, source: r.sourceShort, used, missed,
+  }));
+}
+
+function libraryDetail(id) {
+  const r = library().find((x) => x.id === id);
+  if (!r) return null;
+  return {
+    id: r.id, title: r.title, intro: r.intro || "", image: r.image || null, imageCredit: r.imageCredit || null,
+    minutes: r.minutes ?? null, servings: r.servings ?? null, types: r.types, tags: r.tags || [],
+    ingredients: r.ingredients, steps: r.steps, vegan: true, used: [], missed: [],
+    source: r.source && r.source.url ? r.source : { name: "Green Plate", url: null }, sourceShort: r.sourceShort, spoonacularUrl: null,
+  };
+}
+
+const LIMIT_NOTICE = "Today's Spoonacular search limit has been reached, so only free-source recipes are showing. It resets at midnight UTC.";
+const OUTAGE_NOTICE = "Spoonacular is unavailable right now, so only free-source recipes are showing.";
 
 /* ---------- app ---------- */
 const app = express();
@@ -285,7 +308,7 @@ app.use(
         "script-src": ["'self'"],
         "style-src": ["'self'"],
         "font-src": ["'self'"],
-        "img-src": ["'self'", "data:", "https://img.spoonacular.com", "https://spoonacular.com"],
+        "img-src": ["'self'", "data:", "https://img.spoonacular.com", "https://spoonacular.com", "https://upload.wikimedia.org", "https://thumb.wikimedia.org", "https://www.themealdb.com"],
         "connect-src": ["'self'"],
         "manifest-src": ["'self'"],
         "worker-src": ["'self'"],
@@ -310,33 +333,43 @@ const api = express.Router();
 api.use(rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: "draft-7", legacyHeaders: false, message: { error: "Too many requests. Please wait a minute." } }));
 api.use((req, res, next) => { res.setHeader("Cache-Control", "no-store"); next(); });
 
-api.get("/status", (req, res) => res.json({ live: Boolean(API_KEY), notice: API_KEY ? null : fallbackNotice() }));
+api.get("/status", (req, res) => res.json({ live: Boolean(API_KEY), sources: { builtIn: BUILT_IN.length, wikibooks: WIKIBOOKS.length, themealdb: mealdb.recipes().length } }));
 
 api.get("/search", async (req, res) => {
   const s = readSearch(req.query);
-  if (!API_KEY) return res.json({ ...localSearch(s), source: "built-in", notice: fallbackNotice() });
+  await mealdb.ready(3000);
+  const lib = librarySearch(s);
+  const fromLib = lib.slice(s.offset, s.offset + PAGE);
+  const need = PAGE - fromLib.length;
+  const base = { results: fromLib, total: lib.length, more: false, notice: null };
+  if (!API_KEY) return res.json({ ...base, more: s.offset + PAGE < lib.length });
+  if (need === 0) return res.json({ ...base, total: null, more: true }); // Spoonacular not needed for this page
   try {
-    res.json({ ...(await liveSearch(s)), source: "spoonacular" });
+    const live = await liveSearch(s, Math.max(0, s.offset - lib.length), need);
+    const results = fromLib.concat(live.results.map((r) => ({ ...r, source: "Spoonacular" })));
+    const total = lib.length + live.total;
+    res.json({ results, total, more: s.offset + results.length < total && live.results.length > 0, notice: null });
   } catch (e) {
     console.error("search failed:", e.status || e.name);
-    res.json({ ...localSearch(s), source: "built-in", notice: fallbackNotice(e.status) });
+    res.json({ ...base, more: s.offset + PAGE < lib.length, notice: e.status === 402 ? LIMIT_NOTICE : OUTAGE_NOTICE });
   }
 });
 
 api.get("/recipe/:id", async (req, res) => {
   const id = String(req.params.id);
-  if (/^local-\d{1,3}$/.test(id)) {
-    const r = localDetail(id);
+  if (/^(local-\d{1,3}|wb-\d{1,10}|mdb-\d{1,9})$/.test(id)) {
+    if (id.startsWith("mdb-")) await mealdb.ready(3000);
+    const r = libraryDetail(id);
     return r ? res.json(r) : res.status(404).json({ error: "Recipe not found" });
   }
   if (!/^\d{1,9}$/.test(id) || !API_KEY) return res.status(404).json({ error: "Recipe not found" });
   try {
     const r = await spoon(`/recipes/${id}/information`, { includeNutrition: false });
     if (!reallyVegan(r)) return res.status(404).json({ error: "That recipe isn't vegan, so it isn't shown here." });
-    res.json(detail(r));
+    res.json({ ...detail(r), sourceShort: "Spoonacular" });
   } catch (e) {
     console.error("recipe failed:", e.status || e.name);
-    res.status(e.status === 404 ? 404 : 503).json({ error: e.status === 402 ? fallbackNotice(402) : "Couldn't load this recipe. Please try again." });
+    res.status(e.status === 404 ? 404 : 503).json({ error: e.status === 402 ? "Today's Spoonacular limit has been reached, so this recipe can't load until midnight UTC." : "Couldn't load this recipe. Please try again." });
   }
 });
 
@@ -356,4 +389,5 @@ app.use(
 app.use((req, res) => res.status(404).type("text").send("Not found"));
 app.use((err, req, res, next) => { console.error(err.name); res.status(500).json({ error: "Something went wrong" }); });
 
-app.listen(PORT, () => console.log(`Green Plate running on http://localhost:${PORT} — ${API_KEY ? "live Spoonacular search" : "built-in recipes only (no API key)"}`));
+app.listen(PORT, () => console.log(`Green Plate running on http://localhost:${PORT} — ${API_KEY ? "Spoonacular + free sources" : "free sources only (no Spoonacular key)"}`));
+mealdb.recipes(); // start loading TheMealDB in the background

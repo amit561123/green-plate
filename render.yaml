@@ -4,7 +4,7 @@ services:
     name: green-plate
     runtime: node
     plan: free
-    buildCommand: npm ci --omit=dev
+    buildCommand: npm ci --omit=dev && npm run build:data
     startCommand: npm start
     healthCheckPath: /healthz
     envVars:
@@ -13,4 +13,6 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: SPOONACULAR_API_KEY
+        sync: false
+      - key: THEMEALDB_API_KEY
         sync: false

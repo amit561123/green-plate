@@ -99,6 +99,8 @@ a{color:var(--hit)}
 .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .acts button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
 .credit{font-size:14px;color:var(--mute);margin-top:24px}
+.intro{margin:12px 0 0;max-width:65ch;color:var(--ink)}
+.meta .src{margin-left:auto;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
 .loading{padding:60px 20px;text-align:center;color:var(--mute)}
 
 footer{padding:0 max(5vw,16px) calc(40px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px}
